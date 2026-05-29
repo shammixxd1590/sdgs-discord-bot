@@ -11,7 +11,8 @@ import re
 # =============================================
 #  設定區 — 填入你的資訊
 # =============================================
-DISCORD_TOKEN = "MTUwOTgwNjM2ODkxNDE0OTQ3Mw.GKdZY_.U6TMo68K1HIeNDEvveMSGhVGh09cZr1CN6C0U4"
+import os
+DISCORD_TOKEN = os.environ.get("DISCORD_TOKEN")
 CHANNEL_ID = 1509801981630349433  # 你的頻道 ID（已填入）
 TAIWAN_TZ = pytz.timezone("Asia/Taipei")
 
