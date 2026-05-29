@@ -65,7 +65,9 @@ def is_sdg_related(title, summary=""):
 def fetch_articles(rss_url, max_items=3):
     """抓取 RSS 文章"""
     try:
-        feed = feedparser.parse(rss_url)
+        import urllib.request
+        urllib.request.urlopen(rss_url, timeout=8)
+        feed = feedparser.parse(rss_url, request_headers={'User-Agent': 'Mozilla/5.0'})
         articles = []
         for entry in feed.entries[:max_items]:
             title = clean_html(getattr(entry, 'title', ''))
@@ -206,8 +208,8 @@ async def on_message(message):
         return
     # 手動觸發指令
     if message.content == "!sdgs":
-        await message.channel.send("⏳ 正在抓取今日 SDGs 資訊，請稍候...")
-        await send_daily_report()
+        await message.channel.send("⏳ 正在抓取今日 SDGs 資訊，請稍候（約10秒）...")
+        await asyncio.wait_for(send_daily_report(), timeout=60)
     if message.content == "!ping":
         await message.reply("🌱 SDGs Bot 運作中！每日 09:00 自動發送報告。")
 
