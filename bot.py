@@ -11,7 +11,7 @@ import re
 # =============================================
 #  設定區 — 填入你的資訊
 # =============================================
-DISCORD_TOKEN = "MTUwOTgwNjM2ODkxNDE0OTQ3Mw.GKdZY_.U6TMo68K1HIeNDEvveMSGhVGh09cZr1CN6C0U4"
+DISCORD_TOKEN = "MTUwOTgwNjM2ODkxNDE0OTQ3Mw.GaGMJG.07PC4Kwpgz-2S2BAwOSlz79lwx4b8ngELtUec8"
 CHANNEL_ID = 1509801981630349433  # 你的頻道 ID（已填入）
 TAIWAN_TZ = pytz.timezone("Asia/Taipei")
 
@@ -208,8 +208,11 @@ async def on_message(message):
         return
     # 手動觸發指令
     if message.content == "!sdgs":
-        await message.channel.send("⏳ 正在抓取今日 SDGs 資訊，請稍候（約10秒）...")
-        await asyncio.wait_for(send_daily_report(), timeout=60)
+        await message.channel.send("⏳ 正在抓取今日 SDGs 資訊，請稍候...")
+        try:
+            await send_daily_report()
+        except Exception as e:
+            await message.channel.send(f"❌ 錯誤：{e}")
     if message.content == "!ping":
         await message.reply("🌱 SDGs Bot 運作中！每日 09:00 自動發送報告。")
 
